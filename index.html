@@ -1,307 +1,184 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kittyspeak Translator - SCRAPPED</title>
-    <style>
-        :root {
-            /* Pink & White Theme */
-            --bg-color: #fdf2f8;
-            --panel-bg: #ffffff;
-            --border-color: #f9a8d4;
-            --text-primary: #831843;
-            --text-secondary: #be185d;
-            --accent: #ec4899;
-            --accent-hover: #db2777;
-            --header-bg: #fce7f3;
-            /* Nav Hub Variables */
-            --nav-shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.3);
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            margin: 0;
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            box-sizing: border-box;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-secondary);
-        }
-
-        p.subtitle {
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-            font-weight: 500;
-        }
-
-        .translator-container {
-            display: flex;
-            gap: 1.5rem;
-            width: 100%;
-            max-width: 1200px;
-            height: 450px;
-            position: relative;
-        }
-
-        .scrapped-overlay {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) rotate(-12deg);
-            z-index: 100;
-            pointer-events: none;
-            width: 90%;
-            text-align: center;
-        }
-
-        .scrapped-text {
-            font-family: "Impact", "Arial Black", sans-serif;
-            font-size: 8rem;
-            color: rgba(220, 38, 38, 0.85);
-            text-transform: uppercase;
-            border: 15px solid rgba(220, 38, 38, 0.85);
-            padding: 1rem 3rem;
-            display: inline-block;
-            letter-spacing: 5px;
-            mix-blend-mode: multiply;
-            user-select: none;
-            white-space: nowrap;
-        }
-
-        .panel {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            background-color: var(--panel-bg);
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            filter: grayscale(0.5) opacity(0.7);
-        }
-
-        .panel-header {
-            padding: 0.85rem 1.25rem;
-            background-color: var(--header-bg);
-            border-bottom: 2px solid var(--border-color);
-            font-weight: 700;
-            font-size: 1rem;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        textarea {
-            flex: 1;
-            background: transparent;
-            border: none;
-            color: var(--text-primary);
-            padding: 1.25rem;
-            font-family: "SF Mono", "Fira Code", monospace;
-            font-size: 1.1rem;
-            resize: none;
-            outline: none;
-            line-height: 1.5;
-        }
-
-        .controls {
-            display: flex;
-            align-items: center;
-            padding: 0 0.5rem;
-            opacity: 0.5;
-        }
-
-        button.swap-btn {
-            background-color: #9ca3af;
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            cursor: not-allowed;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        button.swap-btn svg {
-            fill: currentColor;
-            width: 24px;
-            height: 24px;
-        }
-
-        /* Nav Hub Styling */
-        .nav-hub-container {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            z-index: 1000;
-        }
-
-        .nav-menu {
-            display: none;
-            flex-direction: column;
-            background-color: var(--panel-bg);
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            margin-bottom: 1rem;
-            padding: 0.5rem;
-            width: 240px;
-            box-shadow: var(--nav-shadow);
-            transform-origin: bottom right;
-            animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .nav-menu.active {
-            display: flex;
-        }
-
-        @keyframes popIn {
-            from { transform: scale(0.8); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .nav-link {
-            text-decoration: none;
-            color: var(--text-primary);
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: background-color 0.2s, color 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .nav-link:hover {
-            background-color: var(--header-bg);
-            color: var(--accent-hover);
-        }
-
-        .nav-toggle-btn {
-            background-color: var(--accent);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 56px;
-            height: 56px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: var(--nav-shadow);
-            transition: transform 0.2s;
-        }
-
-        .nav-toggle-btn:hover {
-            background-color: var(--accent-hover);
-            transform: scale(1.05);
-        }
-
-        .nav-toggle-btn svg {
-            width: 28px;
-            height: 28px;
-            fill: currentColor;
-        }
-
-        @media (max-width: 1024px) {
-            .scrapped-text {
-                font-size: 5rem;
-                border-width: 10px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .translator-container {
-                flex-direction: column;
-                height: auto;
-            }
-            .scrapped-text {
-                font-size: 3rem;
-                border-width: 6px;
-            }
-            .controls {
-                padding: 1rem 0;
-                justify-content: center;
-            }
-            textarea {
-                min-height: 200px;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitty6 Playability</title>
+<meta name="description" content="How close Kitty6 is to playable: gates, run-by-run frame rate and RAM, open issues.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 </head>
 <body>
-
-    <h1>Kittyspeak Translator</h1>
-    <p class="subtitle">"WHAT THE FUCK IS KITTYCORE SAYING TO ME??" translator</p>
-
-    <div class="translator-container">
-        <div class="scrapped-overlay">
-            <div class="scrapped-text">Scrapped project</div>
-        </div>
-
-        <div class="panel">
-            <div class="panel-header">English</div>
-            <textarea readonly placeholder="DISABLED"></textarea>
-        </div>
-
-        <div class="controls">
-            <button class="swap-btn" disabled>
-                <svg viewBox="0 0 24 24"><path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"></path></svg>
-            </button>
-        </div>
-
-        <div class="panel">
-            <div class="panel-header">Kittyspeak</div>
-            <textarea readonly placeholder="DISABLED"></textarea>
-        </div>
+<main class="wrap">
+  <header>
+    <div class="top">
+      <h1>Kitty6 Playability</h1>
+      <a class="repo" href="https://github.com/kitty-core/Kitty6">github.com/kitty-core/Kitty6</a>
     </div>
+    <p class="lede" id="lede">Loading the runs…</p>
+  </header>
 
-    <div class="nav-hub-container" id="nav-hub">
-        <div class="nav-menu" id="nav-menu">
-            <a href="https://kitty-core.github.io/" class="nav-link">
-                <span>🏠</span> Kittyspeak
-            </a>
-            <a href="https://kitty-core.github.io/coloredchat" class="nav-link">
-                <span>🎨</span> Colored Chat memorial
-            </a>
-            <a href="https://kitty-core.github.io/clangen" class="nav-link">
-                <span>🐾</span> Clangen Patrol Editor
-            </a>
-        </div>
-        <button class="nav-toggle-btn" id="nav-toggle" title="Navigate Site">
-            <svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"></path></svg>
-        </button>
+  <section>
+    <h2>Playability gates</h2>
+    <p class="sub">Our own bar for "playable": the latest saved probe run, its last 45 s in the world. Picture bugs are counted by hand.</p>
+    <div class="gates">
+      <div class="card gate"><div class="lab">Frame rate (median)</div><div class="big" id="g-fps">—</div><div class="goal">Goal ≥ 20 fps, then a steady 30 · <span id="g-fps-s"></span></div></div>
+      <div class="card gate"><div class="lab">Slow frames (95th pct)</div><div class="big" id="g-p95">—</div><div class="goal">Goal ≤ 75 ms · <span id="g-p95-s"></span></div></div>
+      <div class="card gate"><div class="lab">Longest run without a crash</div><div class="big" id="g-len">—</div><div class="goal">Goal 30 min · <span id="g-len-s"></span></div></div>
+      <div class="card gate"><div class="lab">RAM paged in</div><div class="big" id="g-pg">—</div><div class="goal">Goal &lt; 100 pages/s (stutter source) · <span id="g-pg-s"></span></div></div>
+      <div class="card gate"><div class="lab">Open picture bugs</div><div class="big">6</div><div class="goal">Goal 0 · <span class="pill bad">Not yet</span></div></div>
     </div>
+  </section>
 
-    <script>
-        // Navigator logic
-        const navToggle = document.getElementById('nav-toggle');
-        const navMenu = document.getElementById('nav-menu');
+  <section class="charts">
+    <div class="card">
+      <h2>Frame rate, run by run</h2>
+      <p class="sub">Median fps of each saved probe run, in the order made. Dashed line: 20 fps.</p>
+      <div class="chart" id="fpschart" role="img" aria-label="Median frame rate per run: about 4 fps early, 19 to 21 after the card-buffer and lock fixes"></div>
+    </div>
+    <div class="card">
+      <h2>Private RAM, run by run</h2>
+      <p class="sub">GB of RAM the game holds itself, of 32 GB. Above ~20 GB Windows starts paging it out.</p>
+      <div class="chart" id="ramchart" role="img" aria-label="Private RAM per run, about 19 to 26 GB"></div>
+    </div>
+  </section>
 
-        navToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            navMenu.classList.toggle('active');
-        });
+  <section class="card">
+    <h2>Main issues</h2>
+    <p class="sub">Everything raised in play so far, with what we know and what's next.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Status</th><th>Issue</th><th>What we know</th><th>Next</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill bad">Open</span></td><td>RAM and paging</td><td>~22 GB private, 2-3 GB free; stutters line up with page faults. Host copies of title memory ~5.3 GB, textures ~2.2 GB, our heap ~1.3 GB.</td><td>Shared command-list pools (on dev), file-backed texture cache, discardable pools.</td></tr>
+        <tr><td><span class="pill bad">Open</span></td><td>CPU: the submitting thread</td><td>One serial thread preps each frame (~28 ms) and waits for the card a third of the time; 8 recording threads mostly idle.</td><td>Split refresh copies over threads; port the peppa switches (BURY_ASIDE, LAND_ASIDE, MERGE_SUBMISSIONS).</td></tr>
+        <tr><td><span class="pill bad">Open</span></td><td>Gradient drawn over everything</td><td>New. Suspect a full-screen pass (title fill mode or an ambient pass).</td><td>In-run A/B flipping FILL_TITLE and PLACED_ORDER every 10 s.</td></tr>
+        <tr><td><span class="pill bad">Open</span></td><td>Sun showing through walls</td><td>Shadowing of the sky light needs ray tracing; ray tracing crashes (title null write, tracker #135).</td><td>Build only the static ray structures, or a screen-space fallback.</td></tr>
+        <tr><td><span class="pill bad">Open</span></td><td>Water flashes</td><td>Water programs all translate, but 5 volumetric water passes needed approximate 64-lane fallbacks.</td><td>Skip those passes by mod rule to confirm; exact form needs a large port.</td></tr>
+        <tr><td><span class="pill warn">Partial</span></td><td>Game speed tied to frame rate</td><td>The title clamps time per frame; below 30 fps the world runs slow.</td><td>Reach 30 fps (CPU work above).</td></tr>
+        <tr><td><span class="pill warn">Partial</span></td><td>Faster with the window in front</td><td>Windows gives the front window longer time slices, GPU priority and memory precedence. Working-set floor added.</td><td>Keep the "focused" column in probes; check background runs.</td></tr>
+        <tr><td><span class="pill warn">Unchecked</span></td><td>Mouths don't animate</td><td>16-bit fix landed, not seen in game yet.</td><td>Check in a cutscene.</td></tr>
+        <tr><td><span class="pill warn">Unchecked</span></td><td>Purple patches, grey-blue arms</td><td>A fix for the patches is on dev.</td><td>Check indoors.</td></tr>
+        <tr><td><span class="pill warn">Open</span></td><td>No 30-minute session yet</td><td>Longest probe run ~10 min in the world.</td><td>One long played session with probes on.</td></tr>
+        <tr><td><span class="pill ok">Fixed</span></td><td>Blocky shadows and faces</td><td>16-bit halves path; now goes by floats.</td><td>—</td></tr>
+        <tr><td><span class="pill ok">Fixed</span></td><td>Controls / WASD on boats</td><td>PC layout, mouse look, V for drive mode.</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+  </section>
 
-        document.addEventListener('click', (e) => {
-            if (!document.getElementById('nav-hub').contains(e.target)) {
-                navMenu.classList.remove('active');
-            }
-        });
-    </script>
+  <section>
+    <h2>Tools</h2>
+    <div class="tools">
+      <div class="card"><h3>Probes (<code>-Probe</code>)</h3><p>A CSV row per second: fps, frame times, prep and card time, RAM, paging, card memory, focus. <code>victory probe-report a.csv b.csv</code> compares two.</p></div>
+      <div class="card"><h3><code>tools/charts/probe_table.py</code></h3><p>The run table behind this page: medians of each run's last 45 s. <code>site_csv.py</code> writes it as this page's CSV.</p></div>
+      <div class="card"><h3><code>tools/kitty6-prof</code></h3><p>Samples every thread's stack with PDB names: what runs, what waits (lock, fence, sleep), flame graphs, diffs.</p></div>
+      <div class="card"><h3>In-run A/B (<code>VICTORY_AB</code>)</h3><p>Flips named switches every n seconds in one run and logs each phase's timing.</p></div>
+      <div class="card"><h3>Renderer mods (<code>mods/*.k6mod</code>)</h3><p>Rules that skip a shader's draws or run them every n-th frame, by hash. No title code inside.</p></div>
+      <div class="card"><h3>Dev menu (F4) and overlay (F6)</h3><p>Numbers panel, frame shots, timelines, autopilot, mods on/off; live graphs beside the game.</p></div>
+      <div class="card"><h3>Translator scan</h3><p><code>victory translate --list</code> with <code>VICTORY_WAVE_WHY=1</code> lists which shaders needed fallbacks and why.</p></div>
+      <div class="card"><h3>Timelines (F8, <code>VICTORY_TIMELINE</code>)</h3><p>A Chrome trace of a few frames and the critical chain per frame.</p></div>
+    </div>
+  </section>
+
+  <details>
+    <summary>How the numbers are made</summary>
+    <p class="sub">Each run is a launch with <code>scripts\play.ps1 -Lean -Probe</code>. Figures are medians over the last 45 s of rows with at least 500 draws (in the world). Runs differ by the switch being tested, so a low run is often a test that failed, not a regression. "RAM paged in" is system-wide hard page reads per second. Runs are mostly standing or scripted, not played. Same PC every run: RTX 4070 12 GB, 32 GB RAM, Series S profile.</p>
+  </details>
+
+  <footer>Data updated <span id="updated">—</span> · <a href="data/probe-runs.csv">probe-runs.csv</a> · <a href="https://github.com/kitty-core/Kitty6">Kitty6 on GitHub</a></footer>
+</main>
+
+<script>
+(function () {
+  const GOAL = { fps: 20, p95: 75, len: 1800, pages: 100 };
+  const fmt = d3.format(',.1f');
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pill = (el, pass, near) => {
+    el.textContent = pass ? 'Passes' : near ? 'Close' : 'Not yet';
+    el.className = 'pill ' + (pass ? 'ok' : near ? 'warn' : 'bad');
+  };
+
+  function lineChart(el, rows, toY, yLabel, ref, refLabel) {
+    const W = el.clientWidth || 400, H = 240, m = { t: 14, r: 12, b: 26, l: 40 };
+    const x = d3.scaleLinear().domain(d3.extent(rows, (d) => d.order)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, Math.max(d3.max(rows, toY), ref || 0) * 1.1]).nice().range([H - m.b, m.t]);
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('aria-hidden', 'true');
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)))
+      .call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'xaxis').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).ticks(Math.max(2, Math.min(8, Math.floor(W / 70)))).tickFormat((d) => 'run ' + d));
+    if (ref) {
+      svg.append('line').attr('class', 'refline').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(ref)).attr('y2', y(ref));
+      svg.append('text').attr('x', m.l + 4).attr('y', y(ref) - 4).text(refLabel);
+    }
+    svg.append('path').datum(rows).attr('class', 'series').attr('d', d3.line().x((d) => x(d.order)).y((d) => y(toY(d))));
+    const dots = svg.append('g').selectAll('circle').data(rows).join('circle')
+      .attr('cx', (d) => x(d.order)).attr('cy', (d) => y(toY(d))).attr('r', 3);
+    const l = rows[rows.length - 1];
+    svg.append('text').attr('x', x(l.order) - 6).attr('y', y(toY(l)) - 8).attr('text-anchor', 'end').text(l.run + ': ' + fmt(toY(l)));
+    const tip = document.createElement('div');
+    tip.className = 'tip'; tip.hidden = true;
+    const show = (e) => {
+      const [px] = d3.pointer(e, svg.node());
+      const sx = px * W / (svg.node().getBoundingClientRect().width || W);
+      const d = rows[d3.leastIndex(rows, (a) => Math.abs(x(a.order) - sx))];
+      tip.hidden = false;
+      tip.innerHTML = `<b>${esc(d.run)}</b><br>${fmt(toY(d))} ${yLabel}<br>${esc(d.saved.replace('T', ' '))}`;
+      const scale = (svg.node().getBoundingClientRect().width || W) / W;
+      const left = x(d.order) * scale + 10;
+      const maxLeft = el.clientWidth - tip.offsetWidth - 4;
+      tip.style.left = Math.max(0, Math.min(left, maxLeft)) + 'px';
+      tip.style.top = Math.max(0, y(toY(d)) - 10) + 'px';
+      dots.attr('r', (a) => (a === d ? 5 : 3));
+    };
+    svg.on('pointermove', show).on('pointerdown', show)
+      .on('pointerleave', () => { tip.hidden = true; dots.attr('r', 3); });
+    el.replaceChildren(svg.node(), tip);
+  }
+
+  function render(rows) {
+    const l = rows[rows.length - 1];
+    const longest = d3.max(rows, (d) => d.world_s);
+    const longestMin = Math.round(longest / 6) / 10;
+    const passed = [l.fps >= GOAL.fps, l.ms_p95 <= GOAL.p95, longest >= GOAL.len, l.sys_pages_in_per_s < GOAL.pages].filter(Boolean).length;
+
+    $('lede').innerHTML = `Latest run <b>${esc(l.run)}</b>: <b>${l.fps}</b> fps median in the world, <b>${passed}</b> of 4 measured playability gates passed. Same PC every run: RTX 4070 12 GB, 32 GB RAM, Series S profile.`;
+    $('g-fps').textContent = l.fps + ' fps'; pill($('g-fps-s'), l.fps >= GOAL.fps, l.fps >= 17);
+    $('g-p95').textContent = l.ms_p95 + ' ms'; pill($('g-p95-s'), l.ms_p95 <= GOAL.p95, l.ms_p95 <= 100);
+    $('g-len').textContent = longestMin + ' min'; pill($('g-len-s'), longest >= GOAL.len, longest >= 900);
+    $('g-pg').textContent = l.sys_pages_in_per_s + '/s'; pill($('g-pg-s'), l.sys_pages_in_per_s < GOAL.pages, l.sys_pages_in_per_s < 1000);
+
+    const latest = d3.max(rows, (d) => d.saved);
+    const dt = latest ? new Date(latest) : null;
+    $('updated').textContent = dt && !isNaN(dt) ? dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
+
+    const draw = () => {
+      lineChart($('fpschart'), rows, (d) => d.fps, 'fps', GOAL.fps, '20 fps');
+      lineChart($('ramchart'), rows, (d) => d.private_mb / 1024, 'GB private', 32, '32 GB installed');
+    };
+    draw();
+    let w = window.innerWidth, t;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === w) return;
+      w = window.innerWidth; clearTimeout(t); t = setTimeout(draw, 150);
+    });
+  }
+
+  if (!window.d3) { $('lede').textContent = 'Couldn’t load the chart library.'; return; }
+  d3.csv('data/probe-runs.csv', (r) => ({
+    order: +r.order, run: r.run, saved: r.saved, world_s: +r.world_s, fps: +r.fps, ms_p95: +r.ms_p95,
+    private_mb: +r.private_mb, sys_pages_in_per_s: +r.sys_pages_in_per_s,
+  })).then((rows) => {
+    rows = rows.filter((d) => d.order && isFinite(d.fps)).sort((a, b) => a.order - b.order);
+    if (!rows.length) throw new Error('no rows');
+    render(rows);
+  }).catch(() => {
+    $('lede').textContent = 'Couldn’t load the runs.';
+    ['fpschart', 'ramchart'].forEach((id) => { $(id).textContent = 'Couldn’t load the runs.'; });
+  });
+})();
+</script>
 </body>
 </html>
